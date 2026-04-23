@@ -1,0 +1,51 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="bi bi-patch-plus-fill me-2"></i>Issue New Certificate</h3>
+                </div>
+                <div class="card-body p-4">
+                    
+                    <form action="/issue" method="POST" enctype="multipart/form-data" class="needs-validation" novalidate onsubmit="this.querySelector('button[type=submit]').disabled = true; this.querySelector('button[type=submit]').innerHTML = 'Mining...';">
+                        
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-6">
+                                <label for="studentName" class="form-label fw-bold">Student Name</label>
+                                <input type="text" class="form-control" id="studentName" name="studentName" placeholder="e.g. Prasad Ahinave" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="course" class="form-label fw-bold">Course / Degree</label>
+                                <input type="text" class="form-control" id="course" name="course" placeholder="e.g. B.E. Information Technology" required>
+                            </div>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="issueDate" class="form-label fw-bold">Date of Issue</label>
+                            <input type="date" class="form-control" id="issueDate" name="issueDate" required>
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="certificate" class="form-label fw-bold text-danger">Upload Certificate PDF</label>
+                            <div class="input-group">
+                                <input type="file" class="form-control" id="certificate" name="certificate" accept=".pdf" required>
+                            </div>
+                            <div class="form-text">
+                                The system will calculate the unique <strong>SHA-256 Hash</strong> of this file and store it on the blockchain.
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="bi bi-box-seam me-2"></i>Mine Block & Issue Certificate
+                            </button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,52 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="container mt-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold text-primary">Blockchain Explorer</h2>
+        <p class="text-muted">Viewing <span class="badge bg-dark"><%= chain.length %></span> Blocks on the Chain</p>
+    </div>
+
+    <div class="row g-4">
+        <% chain.forEach((block) => { %>
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-header bg-light fw-bold d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-box-seam me-2"></i>Block #<%= block.index %></span>
+                        <% if(block.index === 0) { %>
+                            <span class="badge bg-warning text-dark">GENESIS</span>
+                        <% } %>
+                    </div>
+                    <div class="card-body" style="font-size: 0.85rem; word-break: break-all;">
+                        
+                        <div class="mb-3">
+                            <strong class="d-block text-primary">Block Hash:</strong>
+                            <code class="text-dark"><%= block.hash.substring(0, 30) %>...</code>
+                        </div>
+
+                        <div class="mb-3">
+                            <strong class="d-block text-secondary">Prev Hash:</strong>
+                            <code class="text-muted"><%= block.previousHash.substring(0, 30) %>...</code>
+                        </div>
+
+                        <div class="mb-3">
+                            <strong class="d-block text-success">Owner:</strong>
+                            <% if (block.index === 0) { %>
+                                <span class="badge bg-warning text-dark">System (Genesis Block)</span>
+                            <% } else { %>
+                                <span class="fw-bold"><%= block.data.studentName %></span>
+                                <div class="text-muted small"><%= block.data.course %></div>
+                            <% } %>
+                        </div>
+
+                        <div class="mt-auto pt-3 border-top">
+                            <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i> <%= block.timestamp %>
+                            </small>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>

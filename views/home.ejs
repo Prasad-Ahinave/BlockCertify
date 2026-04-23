@@ -1,0 +1,54 @@
+<% layout('layouts/boilerplate') %>
+
+<div class="bg-primary text-white text-center py-5 mb-5" style="background: linear-gradient(135deg, #0d6efd, #0a58ca);">
+    <div class="container py-5">
+        <h1 class="display-4 fw-bold">Blockchain Certificate Verifier</h1>
+        <p class="lead mb-4">Verify, manage, and explore certificates with blockchain-powered trust.</p>
+        <a href="/verify" class="btn btn-light btn-lg text-primary fw-bold px-4">Start Verifying</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row g-4 text-center">
+        
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="mb-3 text-primary">
+                        <i class="bi bi-shield-check fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Verify Certificate</h5>
+                    <p class="card-text text-muted">Upload a PDF certificate and confirm its authenticity instantly.</p>
+                    <a href="/verify" class="btn btn-primary w-100 mt-3">Verify Now</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="mb-3 text-success">
+                        <i class="bi bi-file-earmark-text fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">My Certificates</h5>
+                    <p class="card-text text-muted">Access all your certificates and track their blockchain status.</p>
+                    <a href="/my-certificates" class="btn btn-success w-100 mt-3">View Certificates</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body p-4">
+                    <div class="mb-3 text-dark">
+                        <i class="bi bi-search fs-1"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Explore Blockchain</h5>
+                    <p class="card-text text-muted">Browse the blockchain explorer and see the full block history.</p>
+                    <a href="/blockchain" class="btn btn-dark w-100 mt-3">Explore Now</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
